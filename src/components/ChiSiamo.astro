@@ -1,0 +1,42 @@
+---
+/**
+ * Chi Siamo Section Component
+ * Brief company introduction with key values
+ */
+
+const values = [
+  "Progetti semplici e manutenibili",
+  "Feedback reale dai primi utenti",
+  "Cura nei dettagli, tecnica motivata"
+];
+---
+
+<section class="section bg-white">
+  <div class="container max-w-3xl">
+    <div class="reveal">
+      <!-- Section Title -->
+      <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-[--color-text-primary]">
+        Chi siamo
+      </h2>
+      
+      <!-- Description -->
+      <p class="text-lg text-[--color-text-secondary] mb-8 leading-relaxed">
+        Siamo un piccolo team che costruisce prodotti digitali con cura artigianale.
+      </p>
+      
+      <!-- Values List -->
+      <ul class="space-y-4">
+        {values.map((value) => (
+          <li class="flex items-start gap-3 text-[--color-text-secondary]">
+            <span class="text-[--color-accent] mt-1 flex-shrink-0">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="8" cy="8" r="3" fill="currentColor"/>
+              </svg>
+            </span>
+            <span>{value}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
