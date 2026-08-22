@@ -1,0 +1,305 @@
+---
+/**
+ * Prodotti — il catalogo Nectares, uno per riga, con stato reale.
+ */
+import { projects, teaser } from '../data/site';
+import ProjectIcon from './ProjectIcon.astro';
+---
+
+<section class="section section--ruled" id="prodotti">
+  <div class="shell">
+    <header class="section-head reveal">
+      <p class="eyebrow">Cosa abbiamo costruito</p>
+      <h2 class="h2">Quattro prodotti, <span class="serif">quattro soluzioni</span>.</h2>
+      <p class="lede">
+        Sono progetti nostri, non lavori fatti per altri. Per ognuno trovi lo
+        stato in cui si trova adesso: pubblicato, in arrivo o ancora in
+        lavorazione.
+      </p>
+    </header>
+
+    <div class="projects">
+      {projects.map((project, index) => (
+        <article
+          class="project card reveal"
+          id={project.slug}
+          style={`--accent: ${project.accent}; --delay: ${index * 70}ms`}
+        >
+          <div class="project__aside">
+            <div class="project__mark">
+              <ProjectIcon name={project.icon} size={22} />
+            </div>
+
+            <div class="project__id">
+              <h3 class="project__name">{project.name}</h3>
+              <p class="project__kind">{project.kind}</p>
+            </div>
+
+            <span class={`pill pill--${project.statusTone}`}>
+              <span class="pill__dot"></span>
+              {project.statusLabel}
+            </span>
+
+            <div class="project__meta">
+              <div class="chip-row">
+                {project.platforms.map((platform) => <span class="chip">{platform}</span>)}
+              </div>
+              {project.bundle && <code class="project__bundle">{project.bundle}</code>}
+            </div>
+
+            <span class="project__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          </div>
+
+          <div class="project__body">
+            <p class="project__tagline">{project.tagline}</p>
+            <p class="project__summary">{project.summary}</p>
+
+            <ul class="project__highlights">
+              {project.highlights.map((highlight) => (
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2.5 7.4 5.6 10.5 11.5 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+
+            {project.companions && <p class="project__note">{project.companions}</p>}
+
+            <div class="project__stack chip-row">
+              {project.stack.map((tech) => <span class="chip">{tech}</span>)}
+            </div>
+
+            {project.links.length > 0 && (
+              <div class="project__links">
+                {project.links.map((link) => (
+                  <a
+                    class="arrow-link"
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                  >
+                    {link.label}
+                    <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                      <path d="M3.6 10.4 10.4 3.6M4.8 3.6h5.6v5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+
+      <article class="project card project--spoiler" id={teaser.slug} style={`--accent: ${teaser.accent}`}>
+        <div class="project__aside">
+          <div class="project__mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4.8" y="10.4" width="14.4" height="9.4" rx="2.2"/>
+              <path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/>
+            </svg>
+          </div>
+
+          <div class="project__id">
+            <h3 class="project__name">{teaser.name}</h3>
+            <p class="project__kind"><span class="spoiler-bar" style="--w: 9rem"></span></p>
+          </div>
+
+          <span class="pill pill--lab">
+            <span class="pill__dot"></span>
+            {teaser.statusLabel}
+          </span>
+
+          <span class="project__index" aria-hidden="true">04</span>
+        </div>
+
+        <div class="project__body">
+          <p class="sr-only">Sentinel: dettagli non ancora pubblici.</p>
+          <div class="spoiler-lines" aria-hidden="true">
+            <span class="spoiler-bar" style="--w: 62%"></span>
+            <span class="spoiler-bar" style="--w: 88%"></span>
+            <span class="spoiler-bar" style="--w: 74%"></span>
+            <span class="spoiler-bar" style="--w: 45%"></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3.25rem);
+    padding: clamp(1.6rem, 3vw, 2.6rem);
+    scroll-margin-top: 6rem;
+  }
+
+  /* Filo verticale sull'accento del prodotto */
+  .project::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12%;
+    bottom: 12%;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, var(--accent), transparent);
+    opacity: 0.55;
+  }
+
+  .project__aside {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+
+  .project__mark {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--r-md);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    box-shadow: 0 10px 26px -14px var(--accent);
+  }
+
+  .project__id { display: grid; gap: 0.3rem; }
+
+  .project__name {
+    font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+    letter-spacing: -0.03em;
+  }
+
+  .project__kind {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--text-3);
+  }
+
+  .pill { justify-self: start; }
+
+  .project__meta { display: grid; gap: 0.6rem; }
+
+  .project__bundle {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-3);
+    opacity: 0.85;
+    word-break: break-all;
+  }
+
+  .project__index {
+    position: absolute;
+    top: -0.35rem;
+    right: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-3);
+    opacity: 0.45;
+  }
+
+  .project__body {
+    display: grid;
+    align-content: start;
+    gap: 1.15rem;
+    padding-left: clamp(0rem, 2vw, 2.25rem);
+    border-left: 1px solid var(--line);
+  }
+
+  .project__tagline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+    line-height: 1.25;
+    color: var(--text-1);
+    letter-spacing: -0.005em;
+  }
+
+  .project__summary {
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 62ch;
+  }
+
+  .project__highlights {
+    display: grid;
+    gap: 0.55rem;
+    padding-top: 0.25rem;
+  }
+
+  .project__highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.925rem;
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+
+  .project__highlights svg {
+    margin-top: 0.28rem;
+    flex: none;
+    color: var(--accent);
+  }
+
+  .project__note {
+    padding: 0.85rem 1rem;
+    border-radius: var(--r-md);
+    border: 1px dashed var(--line-strong);
+    background: rgba(255, 255, 255, 0.02);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-3);
+  }
+
+  .project__stack { padding-top: 0.25rem; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .project__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .project--spoiler {
+    align-items: center;
+    opacity: 0.82;
+  }
+
+  .project--spoiler .project__mark {
+    box-shadow: none;
+    opacity: 0.75;
+  }
+
+  .project--spoiler .project__body { gap: 0; }
+
+  @media (max-width: 880px) {
+    .project { grid-template-columns: minmax(0, 1fr); }
+    .project__body {
+      padding-left: 0;
+      padding-top: 1.4rem;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

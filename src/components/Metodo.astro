@@ -1,0 +1,124 @@
+---
+/**
+ * Metodo — come lavoriamo, in quattro passi e tre convinzioni.
+ */
+import { process, principles } from '../data/site';
+---
+
+<section class="section section--ruled" id="metodo">
+  <div class="shell">
+    <div class="metodo">
+      <header class="section-head metodo__head reveal">
+        <p class="eyebrow">Il metodo</p>
+        <h2 class="h2">Poche regole, <span class="serif">sempre le stesse</span>.</h2>
+        <p class="lede">
+          Sono le abitudini che ci permettono di aggiornare ancora oggi app
+          scritte tre anni fa, senza doverle riscrivere da capo.
+        </p>
+
+        <ul class="metodo__principles">
+          {principles.map((principle) => (
+            <li>
+              <h3 class="metodo__principle-title">{principle.title}</h3>
+              <p class="metodo__principle-body">{principle.body}</p>
+            </li>
+          ))}
+        </ul>
+      </header>
+
+      <ol class="steps">
+        {process.map((step, index) => (
+          <li class="step reveal" style={`--delay: ${index * 80}ms`}>
+            <span class="step__n">{step.n}</span>
+            <div class="step__content">
+              <h3 class="step__title">{step.title}</h3>
+              <p class="step__body">{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .metodo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: start;
+  }
+
+  .metodo__head { margin-bottom: 0; position: sticky; top: 6.5rem; }
+
+  .metodo__principles {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .metodo__principle-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .metodo__principle-body {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-2);
+    max-width: 46ch;
+  }
+
+  .steps {
+    display: grid;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: clamp(1.4rem, 2.6vw, 2rem) 0;
+    border-bottom: 1px solid var(--line);
+    transition: border-color 0.35s;
+  }
+
+  .step:first-child { border-top: 1px solid var(--line); }
+
+  .step:hover { border-color: color-mix(in srgb, var(--brand-bright) 30%, var(--line)); }
+
+  .step__n {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--brand-bright);
+    letter-spacing: 0.08em;
+    padding-top: 0.28rem;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  .step:hover .step__n { transform: translateX(4px); }
+
+  .step__content { display: grid; gap: 0.45rem; }
+
+  .step__title {
+    font-size: clamp(1.2rem, 2.1vw, 1.45rem);
+    letter-spacing: -0.025em;
+  }
+
+  .step__body {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    max-width: 52ch;
+  }
+
+  @media (max-width: 900px) {
+    .metodo { grid-template-columns: minmax(0, 1fr); }
+    .metodo__head { position: static; }
+  }
+</style>

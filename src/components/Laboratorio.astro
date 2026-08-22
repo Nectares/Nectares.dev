@@ -1,0 +1,129 @@
+---
+/**
+ * Laboratorio — le cose non ancora pubblicate, dette come stanno.
+ */
+import { lab } from '../data/site';
+---
+
+<section class="section section--ruled lab" id="laboratorio">
+  <div class="lab__glow" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="section-head reveal">
+      <p class="eyebrow">Il laboratorio</p>
+      <h2 class="h2">Quello che <span class="serif">non è ancora uscito</span>.</h2>
+      <p class="lede">
+        Ogni prodotto ha una parte che non è ancora pronta. Ci sembra più utile
+        scriverla qui, e anche dentro le app dove serve, invece di lasciarla in
+        una roadmap che poi nessuno aggiorna.
+      </p>
+    </header>
+
+    <ol class="lab__list">
+      {lab.map((item, index) => (
+        <li class="lab__item card reveal" style={`--delay: ${index * 70}ms`}>
+          <div class="lab__head">
+            <span class="lab__tag">{item.project}</span>
+            <span class="lab__state">in lavorazione</span>
+          </div>
+          <h3 class="h3 lab__title">{item.title}</h3>
+          <p class="lab__body">{item.body}</p>
+        </li>
+      ))}
+    </ol>
+
+    <p class="lab__foot reveal">
+      <span class="lab__foot-mark" aria-hidden="true"></span>
+      Non abbiamo date di uscita: le pubblichiamo quando sono pronte.
+    </p>
+  </div>
+</section>
+
+<style>
+  .lab { position: relative; overflow: hidden; }
+
+  .lab__glow {
+    position: absolute;
+    width: 70vw;
+    height: 40vw;
+    right: -20%;
+    top: 10%;
+    border-radius: 50%;
+    filter: blur(120px);
+    background: radial-gradient(circle, rgba(240, 180, 41, 0.13), transparent 68%);
+    pointer-events: none;
+  }
+
+  .lab__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: clamp(1rem, 2vw, 1.4rem);
+    counter-reset: lab;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lab__item {
+    --accent: var(--nectar);
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: clamp(1.35rem, 2.4vw, 1.85rem);
+  }
+
+  .lab__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .lab__tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--nectar-soft);
+  }
+
+  .lab__state {
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    padding: 0.18rem 0.5rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--r-pill);
+  }
+
+  .lab__title { letter-spacing: -0.025em; }
+
+  .lab__body {
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .lab__foot {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: var(--text-3);
+  }
+
+  @media (max-width: 880px) {
+    .lab__list { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .lab__foot-mark {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--nectar);
+    box-shadow: 0 0 12px var(--nectar);
+  }
+</style>

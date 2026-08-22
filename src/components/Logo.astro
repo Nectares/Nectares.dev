@@ -1,0 +1,45 @@
+---
+/**
+ * Marchio Nectares — cella esagonale (il favo) con la N in negativo.
+ */
+interface Props {
+  size?: number;
+  id?: string;
+  class?: string;
+}
+
+const { size = 34, id = 'logo', class: className = '' } = Astro.props;
+const hexagon = 'M16 1.6 L28.6 8.8 L28.6 23.2 L16 30.4 L3.4 23.2 L3.4 8.8 Z';
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 32 32"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  role="img"
+  aria-label="Nectares"
+>
+  <defs>
+    <linearGradient id={`${id}-grad`} x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3ad9bf" />
+      <stop offset="55%" stop-color="#22a699" />
+      <stop offset="100%" stop-color="#f0b429" />
+    </linearGradient>
+    <mask id={`${id}-mask`}>
+      <rect width="32" height="32" fill="black" />
+      <path d={hexagon} fill="white" stroke="white" stroke-width="2.6" stroke-linejoin="round" />
+      <path
+        d="M12 21.2 V11.4 L20 20.6 V10.8"
+        stroke="black"
+        stroke-width="2.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none"
+      />
+    </mask>
+  </defs>
+  <rect width="32" height="32" fill={`url(#${id}-grad)`} mask={`url(#${id}-mask)`} />
+</svg>

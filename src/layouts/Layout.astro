@@ -1,22 +1,47 @@
 ---
 /**
- * Base Layout Component
- * Provides consistent HTML structure, SEO meta tags, and global styles
+ * Base Layout
+ * Struttura HTML, meta SEO, font, script globali.
  */
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, projects } from '../data/site';
+
 interface Props {
   title?: string;
   description?: string;
 }
 
-const { 
-  title = "Nectares | Software essenziale, fatto con cura",
-  description = "Soluzioni digitali curate, dalla prima idea al prodotto reale. Costruiamo software con cura artigianale."
+const {
+  title = `${site.name} — ${site.tagline}`,
+  description = site.description,
 } = Astro.props;
 
-// OpenGraph and SEO constants
-const siteName = "Nectares";
-const siteUrl = "https://nectares.dev";
-const ogImage = `${siteUrl}/og-image.png`;
+const ogImage = `${site.url}/og-image.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  legalName: site.legalName,
+  url: site.url,
+  email: site.email,
+  slogan: site.tagline,
+  description: site.description,
+  logo: `${site.url}/favicon.svg`,
+  address: { '@type': 'PostalAddress', addressCountry: 'IT' },
+  makesOffer: projects.map((p) => ({
+    '@type': 'Offer',
+    itemOffered: {
+      '@type': 'SoftwareApplication',
+      name: p.name,
+      description: p.tagline,
+      operatingSystem: p.platforms.join(', '),
+      applicationCategory: 'MobileApplication',
+    },
+  })),
+};
 ---
 
 <!doctype html>
@@ -24,71 +49,106 @@ const ogImage = `${siteUrl}/og-image.png`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- SEO Meta Tags -->
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#05090a" />
+
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Nectares" />
-    
-    <!-- OpenGraph Meta Tags -->
+    <meta name="author" content={site.legalName} />
+    <link rel="canonical" href={site.url} />
+
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:url" content={site.url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:site_name" content={siteName} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="it_IT" />
-    
-    <!-- Twitter Card Meta Tags -->
+
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    
-    <!-- Favicon -->
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    
-    <!-- Google Fonts: Inter -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    
-    <!-- Global Styles -->
-    <style is:global>
-      @import '../styles/global.css';
-    </style>
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href={siteUrl} />
-    
-    <!-- Generator -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
     <meta name="generator" content={Astro.generator} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body class="bg-white text-[--color-text-primary] antialiased">
-    <slot />
-    
-    <!-- Intersection Observer for scroll animations -->
+
+  <body>
+    <a class="skip-link" href="#main">Vai al contenuto</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
     <script>
-      // Reveal animations on scroll
-      const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1
+      // --- Reveal progressivo delle sezioni ---
+      const revealables = document.querySelectorAll<HTMLElement>('.reveal');
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+      );
+      revealables.forEach((el) => io.observe(el));
+
+      // --- Alone che segue il puntatore sulle card ---
+      const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (fine) {
+        document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+          card.addEventListener('pointermove', (event) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      // --- Header compatto dopo lo scroll + sezione attiva ---
+      const header = document.querySelector<HTMLElement>('[data-header]');
+      const links = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')
+      );
+      const sections = links
+        .map((link) => document.querySelector<HTMLElement>(link.hash))
+        .filter((el): el is HTMLElement => Boolean(el));
+
+      const onScroll = () => {
+        header?.classList.toggle('is-scrolled', window.scrollY > 24);
+
+        let active = '';
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= window.innerHeight * 0.4) {
+            active = `#${section.id}`;
+          }
+        }
+        links.forEach((link) => {
+          link.classList.toggle('is-active', link.hash === active);
+        });
       };
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, observerOptions);
-
-      document.querySelectorAll('.reveal').forEach(el => {
-        observer.observe(el);
-      });
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
     </script>
   </body>
 </html>

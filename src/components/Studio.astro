@@ -1,0 +1,147 @@
+---
+/**
+ * Studio — chi siamo, da dove viene il nome, come si lavora con noi.
+ */
+import { site } from '../data/site';
+
+const facts = [
+  { label: 'Nome', value: site.legalName },
+  { label: 'Dove', value: 'Italia, da remoto' },
+  { label: 'Cosa facciamo', value: 'App mobile, backend, siti' },
+  { label: 'Namespace', value: 'com.nectares.*' },
+  { label: 'Contatto', value: site.email, href: `mailto:${site.email}` },
+];
+---
+
+<section class="section section--ruled" id="studio">
+  <div class="shell">
+    <div class="studio">
+      <div class="studio__prose reveal">
+        <p class="eyebrow">Lo studio</p>
+        <h2 class="h2 studio__title">
+          Siamo un team piccolo,<br /><span class="serif">vicino al codice</span>.
+        </h2>
+
+        <p class="studio__p">
+          Nectares Devlabs segue le app dall’inizio alla fine: interfaccia,
+          codice, backend, firma delle build, pubblicazione sugli store e
+          aggiornamenti dopo l’uscita.
+        </p>
+
+        <blockquote class="studio__quote">
+          Lavoriamo su pochi progetti alla volta, perché li seguiamo tutti anche
+          dopo la pubblicazione.
+        </blockquote>
+
+        <p class="studio__p">
+          Preferiamo soluzioni semplici, che restino manutenibili nel tempo. E
+          quando una funzione non è ancora pronta lo scriviamo, invece di farla
+          sembrare finita.
+        </p>
+
+        <p class="studio__p">
+          Se ci scrivi, risponde direttamente chi lavorerà al progetto.
+        </p>
+      </div>
+
+      <aside class="studio__card card reveal" style="--delay: 90ms">
+        <h3 class="studio__card-title">In breve</h3>
+        <dl class="facts">
+          {facts.map((fact) => (
+            <div class="fact">
+              <dt>{fact.label}</dt>
+              <dd>
+                {fact.href ? <a href={fact.href} class="arrow-link">{fact.value}</a> : fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .studio {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: clamp(2.25rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .studio__title { margin: 1rem 0 1.75rem; }
+
+  .studio__p {
+    font-size: 1.02rem;
+    line-height: 1.75;
+    max-width: 58ch;
+    margin-bottom: 1.15rem;
+  }
+
+  .studio__quote {
+    margin: 1.9rem 0;
+    padding-left: 1.4rem;
+    border-left: 2px solid var(--brand-bright);
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+    line-height: 1.35;
+    color: var(--text-1);
+    max-width: 30ch;
+  }
+
+  .studio__quote em { font-style: italic; color: var(--brand-bright); }
+
+  .studio__card {
+    --accent: var(--brand-bright);
+    position: sticky;
+    top: 6.5rem;
+    padding: clamp(1.4rem, 2.6vw, 1.9rem);
+  }
+
+  .studio__card-title {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 1.25rem;
+  }
+
+  .facts { display: grid; gap: 0; margin: 0; }
+
+  .fact {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+
+  .fact:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .fact dt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .fact dd {
+    margin: 0;
+    font-size: 0.925rem;
+    color: var(--text-1);
+    word-break: break-word;
+  }
+
+  @media (max-width: 900px) {
+    .studio { grid-template-columns: minmax(0, 1fr); }
+    .studio__card { position: static; }
+  }
+
+  @media (max-width: 420px) {
+    .fact { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  }
+</style>

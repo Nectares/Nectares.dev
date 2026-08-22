@@ -1,0 +1,135 @@
+---
+/**
+ * Footer — chiusura sobria, con i prodotti raggiungibili da qui.
+ */
+import Logo from './Logo.astro';
+import { site, projects } from '../data/site';
+
+const year = new Date().getFullYear();
+
+const sections = [
+  { label: 'Prodotti', href: '#prodotti' },
+  { label: 'Laboratorio', href: '#laboratorio' },
+  { label: 'Metodo', href: '#metodo' },
+  { label: 'Studio', href: '#studio' },
+];
+---
+
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <div class="site-footer__brand">
+      <a href="#top" class="brand" aria-label="Nectares — torna in cima">
+        <Logo size={30} id="footer-logo" />
+        <span class="brand__name">Nectares</span>
+      </a>
+      <p class="site-footer__claim">{site.tagline}</p>
+      <a href={`mailto:${site.email}`} class="arrow-link site-footer__mail">
+        {site.email}
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3.6 10.4 10.4 3.6M4.8 3.6h5.6v5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <nav class="site-footer__col" aria-label="Prodotti">
+      <h2 class="site-footer__label">Prodotti</h2>
+      <ul>
+        {projects.map((project) => (
+          <li><a href={`#${project.slug}`}>{project.name}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col" aria-label="Sezioni">
+      <h2 class="site-footer__label">Sito</h2>
+      <ul>
+        {sections.map((section) => (
+          <li><a href={section.href}>{section.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="shell site-footer__bottom">
+    <p>© {year} {site.legalName}</p>
+    <p class="site-footer__mono">nectares.dev · costruito con Astro</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.015));
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 0.7fr));
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .brand__name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-1);
+  }
+
+  .site-footer__claim {
+    margin: 1rem 0 1.25rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--text-2);
+  }
+
+  .site-footer__mail { font-family: var(--font-mono); font-size: 0.82rem; }
+
+  .site-footer__label {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 1rem;
+  }
+
+  .site-footer__col ul { display: grid; gap: 0.6rem; }
+
+  .site-footer__col a {
+    font-size: 0.925rem;
+    color: var(--text-2);
+    transition: color 0.25s;
+  }
+
+  .site-footer__col a:hover { color: var(--brand-bright); }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+    color: var(--text-3);
+  }
+
+  .site-footer__mono { font-family: var(--font-mono); font-size: 0.72rem; }
+
+  @media (max-width: 760px) {
+    .site-footer__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .site-footer__brand { grid-column: 1 / -1; }
+  }
+</style>
